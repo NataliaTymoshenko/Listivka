@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок: Створення листівки | 11 клас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1e3a5f;
+            --primary-medium: #2c5282;
+            --accent: #4a90a4;
+            --pastel-blue: #e8f4f8;
+            --pastel-lavender: #f0e6ff;
+            --pastel-mint: #e6f7f0;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --shadow: rgba(30, 58, 95, 0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .teacher-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .teacher-header p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-questions {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-questions h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--pastel-blue);
+        }
+
+        .question-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 1.5rem;
+            margin: 0.8rem 0;
+            border-radius: 12px;
+            border-left: 4px solid var(--pastel-lavender);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .question-item:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem;
+            background: var(--white);
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: var(--pastel-blue);
+            color: var(--primary-dark);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .theory-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--accent);
+        }
+
+        .theory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(30, 58, 95, 0.15);
+        }
+
+        .theory-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theory-card h2 span {
+            font-size: 2rem;
+        }
+
+        .info-tooltip {
+            display: inline-block;
+            background: var(--pastel-lavender);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            cursor: help;
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .info-tooltip:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 10px;
+            position: absolute;
+            z-index: 100;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .info-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Examples Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 12px 40px rgba(30, 58, 95, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-content {
+            padding: 1.5rem;
+        }
+
+        .gallery-content h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gallery-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Photopea Section */
+        .photopea-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .photopea-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .task-box {
+            background: linear-gradient(135deg, var(--pastel-mint) 0%, var(--pastel-blue) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px dashed var(--accent);
+        }
+
+        .task-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Download Buttons */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--pastel-blue) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .download-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--pastel-blue);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .quiz-question h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: #c6f6d5;
+            border-color: #48bb78;
+        }
+
+        .quiz-option.wrong {
+            background: #fed7d7;
+            border-color: #f56565;
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Drag and Drop Demo */
+        .collage-demo {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .collage-canvas {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed var(--accent);
+        }
+
+        .draggable-item {
+            position: absolute;
+            padding: 1rem 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: move;
+            transition: transform 0.2s ease;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .draggable-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .draggable-item:nth-child(1) { top: 20%; left: 10%; background: var(--pastel-lavender); }
+        .draggable-item:nth-child(2) { top: 40%; left: 30%; background: var(--pastel-mint); }
+        .draggable-item:nth-child(3) { top: 30%; left: 60%; background: var(--pastel-blue); }
+        .draggable-item:nth-child(4) { top: 60%; left: 20%; background: #ffe6e6; }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-note {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-note h4 {
+            color: var(--pastel-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .theory-card { padding: 1.5rem; }
+            .photopea-frame { height: 400px; }
+            .nav-tabs { gap: 0.5rem; }
+            .nav-tab { padding: 0.6rem 1rem; font-size: 0.9rem; }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--pastel-lavender));
+            width: 0%;
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="teacher-header">
+        <p>📚 Сторінку створив вчитель інформатики Тимошенко Наталія, НВК 56</p>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Створення листівки</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Сьогодні ми навчимося створювати стильні та сучасні листівки за допомогою комп'ютера та онлайн-редактора Photopea.</p>
+            
+            <div class="hero-questions">
+                <h3>🤔 Задумайтесь:</h3>
+                <div class="question-item onclick="this.style.transform='scale(1.02)'">
+                    "Чи замислювались ви, як виглядає листівка, яка миттєво привертає увагу?"
+                </div>
+                <div class="question-item">
+                    "Що робить листівку красивою та сучасною?"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('theory')">📖 Теорія</button>
+        <button class="nav-tab" onclick="showSection('practice')">🎨 Практика</button>
+        <button class="nav-tab" onclick="showSection('examples')">✨ Приклади</button>
+        <button class="nav-tab" onclick="showSection('quiz')">📝 Тести</button>
+        <button class="nav-tab" onclick="showSection('resources')">📥 Матеріали</button>
+    </nav>
+
+    <main class="container">
+        <!-- Theory Section -->
+        <section id="theory" class="section active">
+            <div class="theory-card">
+                <h2><span>📋</span> Що таке листівка та її призначення</h2>
+                <p><span class="info-tooltip">Листівка<span class="tooltip-text">Паперовий або цифровий носій з зображенням та текстом для привітання або реклами</span></span> — це носій візуальної інформації, який поєднує графіку та текст для передачі повідомлення.</p>
+                <br>
+                <h4>Типи листівок:</h4>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li><strong>Привітальні</strong> — дні народження, свята, події</li>
+                    <li><strong>Рекламні</strong> — просування товарів та послуг</li>
+                    <li><strong>Інформаційні</strong> — запрошення, оголошення</li>
+                    <li><strong>Подяки</strong> — вдячність, визнання</li>
+                </ul>
+            </div>
+
+            <div class="theory-card">
+                <h2><span>⚖️</span> Композиція листівки</h2>
+                <p>Гармонійна композиція — основа успішного дизайну. Основні принципи:</p>
+                <br>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: var(--pastel-blue); padding: 1rem; border-radius: 10px;">
+                        <strong>Баланс</strong><br>
+                        <small>Розподіл ваги елементів</small>
+                    </div>
+                    <div style="background: var(--pastel-lavender); padding: 1rem; border-radius: 10px;">
+                        <strong>Пропорції</strong><br>
+                        <small>Золотий перетин 1:1.618</small>
+                    </div>
+                    <div style="background: var(--pastel-mint); padding: 1rem; border-radius: 10px;">
+                        <strong>Асиметрія</strong><br>
+                        <small>Сучасний динамічний підхід</small>
+                    </div>
+                    <div style="background: #ffe6e6; padding: 1rem; border-radius: 10px;">
+                        <strong>Мінімалізм</strong><br>
+                        <small>Менше — значить більше</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-card">
+                <h2><span>🎭</span> Прийоми створення листівки</h2>
+                <p>Сучасний дизайн використовує різні техніки для створення унікальних робіт:</p>
+                <br>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li><strong>Колажі</strong> — поєднання різних зображень та текстур</li>
+                    <li><strong>Шари</strong> — робота з прозорістю та накладанням</li>
+                    <li><strong>Текстури</strong> — папір, тканина, градієнти</li>
+                    <li><strong>Ефекти</strong> — тіні, світіння, розмиття</li>
+                    <li><strong>Тренди 2024</strong> — 3D-елементи, неоморфізм, скляний ефект</li>
+                </ul>
+            </div>
+
+            <div class="theory-card">
+                <h2><span>🔤</span> Шрифтові композиції</h2>
+                <p>Правильний вибір шрифтів визначає 80% успіху дизайну:</p>
+                <br>
+                <div style="background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-blue)); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <p style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-dark);">Заголовок — декоративний шрифт</p>
+                    <p style="font-family: 'Montserrat', sans-serif; margin-top: 0.5rem; color: var(--text-light);">Основний текст — читабельний sans-serif</p>
+                </div>
+                <p><strong>Правило поєднання:</strong> максимум 2-3 шрифти на одній листівці. Контраст між заголовком та основним текстом.</p>
+            </div>
+
+            <div class="theory-card">
+                <h2><span>🎨</span> Графічні елементи</h2>
+                <p>Візуальні компоненти, які доповнюють дизайн:</p>
+                <br>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                    <span style="background: var(--pastel-blue); padding: 0.5rem 1rem; border-radius: 20px;">🔗 Іконки</span>
+                    <span style="background: var(--pastel-lavender); padding: 0.5rem 1rem; border-radius: 20px;">🖼️ Векторні зображення</span>
+                    <span style="background: var(--pastel-mint); padding: 0.5rem 1rem; border-radius: 20px;">🌅 Фони</span>
+                    <span style="background: #ffe6e6; padding: 0.5rem 1rem; border-radius: 20px;">✨ Декоративні елементи</span>
+                    <span style="background: #fff5e6; padding: 0.5rem 1rem; border-radius: 20px;">🎀 Рамки та бордери</span>
+                </div>
+            </div>
+
+            <div class="theory-card">
+                <h2><span>🖼️</span> Створення листівки колажем</h2>
+                <p>Колаж — техніка комбінування різних візуальних елементів:</p>
+                <br>
+                <ol style="margin-left: 2rem; line-height: 2;">
+                    <li>Оберіть базовий фон (текстура або градієнт)</li>
+                    <li>Додайте основне зображення чи фотографію</li>
+                    <li>Накладіть додаткові елементи (квіти, геометрія)</li>
+                    <li>Вставте текст різними шрифтами</li>
+                    <li>Застосуйте ефекти та корекцію кольорів</li>
+                    <li>Експортуйте у форматі PNG або PDF</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="section">
+            <div class="task-box">
+                <h3>🎯 Практичне завдання</h3>
+                <p>Створіть власну листівку, використовуючи шрифти, графіку та колажі. Використайте надані файли для натхнення.</p>
+                <br>
+                <p><strong>Інструкція:</strong></p>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                    <li>Відкрийте Photopea у вікні нижче</li>
+                    <li>Завантажте шаблон або почніть з чистого аркуша</li>
+                    <li>Змініть текст, графіку, кольори</li>
+                    <li>Створіть власний унікальний дизайн</li>
+                    <li>Збережіть роботу (File → Export as → PNG/JPG)</li>
+                </ol>
+            </div>
+
+            <div class="photopea-container">
+                <h3 style="color: var(--primary-dark); margin-bottom: 1rem;">🖥️ Photopea Онлайн-редактор</h3>
+                <iframe src="https://www.photopea.com/" class="photopea-frame" allowfullscreen></iframe>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                    Якщо редактор не завантажився, <a href="https://www.photopea.com/" target="_blank" style="color: var(--accent);">відкрийте Photopea у новій вкладці</a>
+                </p>
+            </div>
+
+            <div class="collage-demo">
+                <h3 style="color: var(--primary-dark); margin-bottom: 1rem;">🧩 Інтерактивна демонстрація колажу</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">Спробуйте перетягувати елементи, щоб побачити, як працює композиція:</p>
+                <div class="collage-canvas" id="collageCanvas">
+                    <div class="draggable-item" draggable="true">🌸 Квітка</div>
+                    <div class="draggable-item" draggable="true">📝 Текст</div>
+                    <div class="draggable-item" draggable="true">🖼️ Фото</div>
+                    <div class="draggable-item" draggable="true">🎨 Фон</div>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    💡 Підказка: у Photopea ви можете використовувати шари (Layers) для такого ж ефекту
+                </p>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples" class="section">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-dark); text-align: center; margin-bottom: 2rem; font-size: 2rem;">
+                ✨ Приклади сучасних листівок
+            </h2>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/5d4de104dca83c52aee339b4891df612cb99792c.jpg" alt="Typography cards collection">
+                    <div class="gallery-content">
+                        <h4>Типографічна колекція</h4>
+                        <p>Сучасні листівки з яскравими шрифтами та мотивуючими фразами. Використано контраст кольорів та різні стилі написання.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/8053b118624bace855078a3fdf60bd2f29924726.jpg" alt="Christmas collage cards">
+                    <div class="gallery-content">
+                        <h4>Колажний стиль</h4>
+                        <p>Мінімалістичні різдвяні листівки з елементами колажу. Поєднання геометричних форм та органічних елементів.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wholesale.graphicfactory.co.uk/cdd1cae805675223b6821d5826bd3c0aec2ce501.jpg" alt="Birthday typography">
+                    <div class="gallery-content">
+                        <h4>Грайлива типографіка</h4>
+                        <p>День народження з використанням яскравих кольорів та нестандартного розташування літер. Акцент на емоції.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/6dff0ccfb8f0db7cac7911516964c52a1b63348d.jpg" alt="Hand drawn typography">
+                    <div class="gallery-content">
+                        <h4>Ручна типографіка</h4>
+                        <p>Ефект brush lettering з акцентним кольоровим плямою. Ідеально для мотиваційних листівок.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/a7bcc222be2e833d494de94c08bee820cbf97422.jpg" alt="Modern calligraphy">
+                    <div class="gallery-content">
+                        <h4>Сучасна каліграфія</h4>
+                        <p>Елегантне поєднання каліграфічного написання з мінімалістичними графічними елементами (корона, хмарка).</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/res.cloudinary.com/56f77adb6e9da90a4130261848f34439755b8c83.jpg" alt="Bold typography">
+                    <div class="gallery-content">
+                        <h4>Смілива типографіка</h4>
+                        <p>Використання великих літер як основного графічного елемента. Геометричні форми та сміливі кольорові контрасти.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="quiz-container">
+                <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-dark); text-align: center; margin-bottom: 2rem;">
+                    📝 Закріплення знань
+                </h2>
+
+                <div class="quiz-question" id="q1">
+                    <h4>1. Що робить листівку сучасною?</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">
+                            <span>A</span> Використання лише стандартних шрифтів Times New Roman
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')">
+                            <span>B</span> Актуальні тренди: мінімалізм, сміливі шрифти, якісна типографіка
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">
+                            <span>C</span> Максимальна кількість різних кольорів та ефектів
+                        </div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q1">
+                        ✅ Правильно! Сучасні листівки характеризуються лаконічністю, якісною типографікою та актуальними дизайн-трендами.
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="q2">
+                    <h4>2. Які шрифтові комбінації рекомендуються для заголовку?</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">
+                            <span>A</span> 5-6 різних декоративних шрифтів одночасно
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'q2')">
+                            <span>B</span> Акцентний декоративний шрифт + читабельний sans-serif для тексту
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">
+                            <span>C</span> Тільки стандартні системні шрифти Arial та Calibri
+                        </div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q2">
+                        ✅ Вірно! Оптимальна комбінація — контраст між декоративним заголовком та читабельним основним текстом. Не більше 2-3 шрифтів.
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="q3">
+                    <h4>3. Які елементи композиції впливають на сприйняття листівки?</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'q3')">
+                            <span>A</span> Баланс елементів, пропорції, розташування тексту та графіки
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">
+                            <span>B</span> Тільки яскравість кольорів та розмір шрифту
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">
+                            <span>C</span> Кількість зображень на листівці
+                        </div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q3">
+                        ✅ Правильно! Композиція базується на балансі, пропорціях (золотий перетин), правильному розташуванні та взаємодії тексту з графікою.
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="q4">
+                    <h4>4. Що таке колаж у дизайні листівок?</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">
+                            <span>A</span> Випадкове накладання картинок одна на одну
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'q4')">
+                            <span>B</span> Свідоме поєднання різних візуальних елементів (фото, текстури, графіка)
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">
+                            <span>C</span> Використання тільки фотографій без тексту
+                        </div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q4">
+                        ✅ Так! Колаж — це художня техніка комбінування різних матеріалів: фотографій, текстур, ілюстрацій, тексту для створення єдиної композиції.
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="q5">
+                    <h4>5. Який принцип сучасного дизайну листівок?</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">
+                            <span>A</span> Чим більше елементів, тим краще
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'q5')">
+                            <span>B</span> Мінімалізм та функціональність
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">
+                            <span>C</span> Обов'язкове використання рамок та тіней для всіх елементів
+                        </div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q5">
+                        ✅ Правильно! Сучасний дизайн тяжіє до мінімалізму: "менше — значить більше". Кожен елемент має виконувати функцію.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-dark); text-align: center; margin-bottom: 2rem;">
+                📥 Матеріали для завантаження
+            </h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">🎨 Шаблони листівок</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Готові PSD-шаблони для редагування у Photopea</p>
+                    <a href="#" class="download-btn" onclick="alert('У демо-режимі: файли доступні через Google Classroom')">Завантажити ZIP</a>
+                </div>
+
+                <div class="download-card">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">🖼️ Фони та текстури</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Пастельні градієнти, паперові текстури, абстрактні фони</p>
+                    <a href="#" class="download-btn" onclick="alert('У демо-режимі: файли доступні через Google Classroom')">Завантажити ZIP</a>
+                </div>
+
+                <div class="download-card">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">✨ Декоративні елементи</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Іконки, квіти, геометричні фігури, лінії</p>
+                    <a href="#" class="download-btn" onclick="alert('У демо-режимі: файли доступні через Google Classroom')">Завантажити ZIP</a>
+                </div>
+
+                <div class="download-card">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">🔤 Шрифти</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Колекція безкоштовних шрифтів для комерційного використання</p>
+                    <a href="#" class="download-btn" onclick="alert('У демо-режимі: файли доступні через Google Classroom')">Завантажити ZIP</a>
+                </div>
+            </div>
+
+            <div class="theory-card" style="margin-top: 2rem;">
+                <h3>🔗 Додаткові ресурси</h3>
+                <ul style="margin-left: 2rem; line-height: 2; margin-top: 1rem;">
+                    <li><a href="https://www.pinterest.com/search/pins/?q=modern%20greeting%20card%20design" target="_blank" style="color: var(--accent); text-decoration: none;">Pinterest — натхнення для дизайну листівок</a></li>
+                    <li><a href="https://www.behance.net/search/projects/greeting%20card" target="_blank" style="color: var(--accent); text-decoration: none;">Behance — професійні приклади</a></li>
+                    <li><a href="https://www.canva.com/templates/greeting-cards/" target="_blank" style="color: var(--accent); text-decoration: none;">Canva — додаткові шаблони</a></li>
+                    <li><a href="https://fonts.google.com/" target="_blank" style="color: var(--accent); text-decoration: none;">Google Fonts — безкоштовні шрифти</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-note">
+            <h4>👨‍👩‍👧‍👦 Інформація для батьків</h4>
+            <p>Цей урок дозволяє учням розвивати творчі навички у цифровому дизайні та працювати з сучасними інструментами. Онлайн-редактор Photopea є безкоштовним аналогом Photoshop, що працює безпосередньо у браузері.</p>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.8;">© 2024 НВК 56 | Вчитель інформатики Тимошенко Наталія</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to content
+            document.querySelector('.nav-tabs').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quiz functionality
+        function checkAnswer(element, isCorrect, questionId) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById('feedback-' + questionId);
+            
+            // Reset all options
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected answer
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.style.background = '#c6f6d5';
+                feedback.style.color = '#22543d';
+            } else {
+                element.classList.add('wrong');
+                // Show correct answer
+                options.forEach(opt => {
+                    if (opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+                feedback.style.background = '#fed7d7';
+                feedback.style.color = '#742a2a';
+            }
+            
+            feedback.classList.add('show');
+        }
+
+        // Drag and Drop functionality
+        let draggedElement = null;
+
+        document.querySelectorAll('.draggable-item').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                this.style.opacity = '0.5';
+            });
+            
+            item.addEventListener('dragend', function(e) {
+                this.style.opacity = '1';
+                draggedElement = null;
+            });
+            
+            item.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+            
+            item.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (draggedElement && draggedElement !== this) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    draggedElement.style.left = (this.offsetLeft + x - draggedElement.offsetWidth/2) + 'px';
+                    draggedElement.style.top = (this.offsetTop + y - draggedElement.offsetHeight/2) + 'px';
+                }
+            });
+        });
+
+        const canvas = document.getElementById('collageCanvas');
+        canvas.addEventListener('dragover', function(e) {
+            e.preventDefault();
+        });
+        
+        canvas.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if (draggedElement) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left - draggedElement.offsetWidth/2;
+                const y = e.clientY - rect.top - draggedElement.offsetHeight/2;
+                
+                draggedElement.style.left = Math.max(0, Math.min(x, canvas.offsetWidth - draggedElement.offsetWidth)) + 'px';
+                draggedElement.style.top = Math.max(0, Math.min(y, canvas.offsetHeight - draggedElement.offsetHeight)) + 'px';
+            }
+        });
+
+        // Progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
